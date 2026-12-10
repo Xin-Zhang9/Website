@@ -53,6 +53,12 @@
   --contact-title-color: #171a19;
   --contact-title-opacity: 1;
 
+  /* CONTACT PORTRAIT CONTROLS */
+  --portrait-width: 360px;
+  --portrait-ratio: 3 / 4;
+  --portrait-radius: 8px;
+  --portrait-position: center 40%;
+
   --email-size: clamp(25px, 4vw, 58px);
   --email-color: #171a19;
   --email-opacity: 1;
@@ -365,8 +371,10 @@ h1, h2, h3 {
 .contact-panel {
   min-height: 93vh;
   display: grid;
-  place-items: center;
-  text-align: center;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  text-align: left;
   background: #dfe5df;
 }
 
@@ -379,7 +387,7 @@ h1, h2, h3 {
 
 .text-contact-body {
   max-width: 660px;
-  margin: 0 auto 30px;
+  margin: 0 0 30px;
   color: #616965;
   line-height: 1.7;
 }
@@ -443,4 +451,31 @@ footer {
   footer {
     flex-direction: column;
   }
+}
+
+
+/* CONTACT PORTRAIT */
+.contact-copy { min-width: 0; }
+.contact-panel .text-email {
+  font-size: min(var(--email-size), clamp(20px, 3vw, 46px));
+  overflow-wrap: anywhere;
+}
+.contact-portrait {
+  margin: 0;
+  width: 100%;
+  max-width: var(--portrait-width);
+  justify-self: end;
+}
+.contact-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--portrait-ratio);
+  object-fit: cover;
+  object-position: var(--portrait-position);
+  border-radius: var(--portrait-radius);
+}
+@media (max-width: 900px) {
+  .contact-panel { grid-template-columns: minmax(0, 1fr); }
+  .contact-portrait { justify-self: start; }
 }
